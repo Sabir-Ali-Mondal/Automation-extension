@@ -1,0 +1,38 @@
+/* CSS for JSON Automation Runner content script */
+
+#automation-cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 0, 0, 0.8);
+  border: 2px solid #ff0000;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transition: all 0.1s ease;
+  display: none;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+#automation-cursor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: #ffffff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Animation for cursor appearance */
+@keyframes cursorPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+#automation-cursor.animate {
+  animation: cursorPulse 0.5s ease-in-out;
+}
